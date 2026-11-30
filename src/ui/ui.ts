@@ -594,16 +594,25 @@ export const ui = {
         const w = witnessProgress(state.mastery);
         const weekly = callsInWeek(state.mastery).length;
         const months = runwayMonths(state.mastery.runway);
+        const mstate = {
+          ...state.mastery,
+          usageSnapshots: state.mastery.usageSnapshots ?? [],
+          experiments: state.mastery.experiments ?? [],
+          distributionTests: state.mastery.distributionTests ?? [],
+          payments: state.mastery.payments ?? [],
+        };
         body.innerHTML = `<p class="muted">Real-stakes checklist. Live ledger lives in <b>fieldtown-outreach</b>; this tab mirrors the gates.</p>
           <section class="j-sec"><h3>This week</h3>
-            <p>${weekly}/${MASTERY_DEFAULTS.minScoredCallsPerWeek} scored live calls (transcript + notes). Learned Fridays: ${state.mastery.learnedFridayWeeks.length} · Paid-ask weeks: ${state.mastery.paidAskWeeks.length}</p></section>
+            <p>${weekly}/${MASTERY_DEFAULTS.minScoredCallsPerWeek} scored live calls (transcript + notes). Learned Fridays: ${mstate.learnedFridayWeeks.length} · Paid-ask weeks: ${mstate.paidAskWeeks.length}</p></section>
           <section class="j-sec"><h3>Commitments</h3>
-            <p>${state.mastery.commitments.length} logged · ${state.mastery.commitments.filter((c) => c.status === 'won').length} won · Kill criteria: ${state.mastery.killCriteria ? esc(state.mastery.killCriteria.metric) : 'missing'} · Runway: ${months ?? 'unset'} mo</p></section>
+            <p>${mstate.commitments.length} logged · ${mstate.commitments.filter((c) => c.status === 'won').length} won · Kill criteria: ${mstate.killCriteria ? esc(mstate.killCriteria.metric) : 'missing'} · Runway: ${months ?? 'unset'} mo</p></section>
+          <section class="j-sec"><h3>PMF signal loops</h3>
+            <p>Usage snapshots ${mstate.usageSnapshots.length} · Experiments ${mstate.experiments.length} · Channel tests ${mstate.distributionTests.length} · Payment events ${mstate.payments.length}</p></section>
           <section class="j-sec"><h3>Witness &amp; ops</h3>
-            <p>Call reviews ${w.callPasses}/${w.callNeeded} · Sales ${w.salesPasses}/${w.salesNeeded} · Incidents ${state.mastery.incidents.length} · Live customer: ${state.mastery.liveCustomer ? 'yes' : 'no'}</p></section>
+            <p>Call reviews ${w.callPasses}/${w.callNeeded} · Sales ${w.salesPasses}/${w.salesNeeded} · Incidents ${mstate.incidents.length} · Live customer: ${mstate.liveCustomer ? 'yes' : 'no'}</p></section>
           <section class="j-sec"><h3>Gates</h3>
             <div class="moves">${gates.map((g) => `<div class="move"><b>${esc(g.title)}</b> · ${esc(g.severity)}<p>${esc(g.detail)}</p></div>`).join('')}</div></section>
-          <p class="muted">${esc(masteryDeskLines(state.mastery, stageId).slice(-1)[0] ?? '')}</p>`;
+          <p class="muted">${esc(masteryDeskLines(mstate, stageId).slice(-1)[0] ?? '')}</p>`;
       }
     };
     m.box.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => (b.onclick = () => { tab = b.dataset.t as typeof tab; sfx.blip(); render(); }));

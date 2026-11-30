@@ -44,10 +44,25 @@ describe('mastery bridge', () => {
     expect(gates.find((g) => g.id === 'ship_gate')?.severity).toBe('block');
   });
 
+  it('blocks usage when live without a snapshot and warns on missing experiments post-ship', () => {
+    const m = {
+      ...blankMastery(),
+      liveCustomer: true,
+    };
+    const gates = evaluateGates(m, 'ship');
+    expect(gates.find((g) => g.id === 'usage')?.severity).toBe('block');
+    expect(gates.find((g) => g.id === 'experiments')?.severity).toBe('warn');
+    expect(gates.find((g) => g.id === 'distribution')?.severity).toBe('warn');
+  });
+
   it('migrate seeds empty mastery on v2 saves without the field', () => {
     const s = migrate({ v: 2, started: true, sessions: {}, synth: { stars: 0, best: 0, plays: 0, done: false }, insights: [], moves: [], readings: {}, maeSeen: '', settings: {} });
     expect(s.mastery.commitments).toEqual([]);
     expect(s.mastery.scoredCalls).toEqual([]);
+    expect(s.mastery.usageSnapshots).toEqual([]);
+    expect(s.mastery.experiments).toEqual([]);
+    expect(s.mastery.distributionTests).toEqual([]);
+    expect(s.mastery.payments).toEqual([]);
   });
 });
 

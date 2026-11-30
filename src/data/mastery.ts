@@ -1,18 +1,16 @@
 /**
- * Real-stakes mastery bridge: what the game teaches must be practiced with
- * live calls, commitments, kill criteria, ops, and external witnesses.
- * Mirrors fieldtown-outreach/bot/lib/mastery.ts
+ * Real-stakes mastery bridge: live calls, commitments, kill/runway, ops,
+ * witness, plus post-ship PMF signal loops (usage, experiments, distribution,
+ * payments). Mirrors fieldtown-outreach/bot/lib/mastery.ts
  */
 
 export const MASTERY_DEFAULTS = {
-  /** Scored real calls required per ISO week. */
   minScoredCallsPerWeek: 3,
-  /** Discover/research scored calls before ship-gate forces a later stage. */
   researchCallsBeforeGate: 5,
-  /** Peer/advisor reviews of call debriefs required. */
   witnessCallReviewsNeeded: 2,
-  /** Peer/advisor reviews of a sales close attempt required. */
   witnessSalesReviewsNeeded: 1,
+  /** Days without a usage snapshot after going live before warn/block. */
+  usageStaleDays: 14,
 } as const;
 
 export const STAGE_ORDER = [
@@ -87,6 +85,55 @@ export interface ScoredCallRef {
   valueLabel: string;
 }
 
+/** Behavior signal after ship — not interview opinions. */
+export interface UsageSnapshot {
+  id: string;
+  at: string;
+  cohortLabel: string;
+  signedUp: number;
+  activated: number;
+  returnedWeek1: number;
+  churned: number;
+  churnReasons: string[];
+  note?: string;
+}
+
+/** Hypothesis → metric → sample → keep/kill. */
+export interface Experiment {
+  id: string;
+  at: string;
+  hypothesis: string;
+  metric: string;
+  sampleSizeTarget: number;
+  sampleSizeActual: number;
+  status: 'running' | 'keep' | 'kill' | 'inconclusive';
+  outcomeNote?: string;
+  decidedAt?: string;
+}
+
+/** One channel at a time — spend, responses, customers → CAC. */
+export interface DistributionTest {
+  id: string;
+  at: string;
+  channel: string;
+  spend: number;
+  responses: number;
+  customers: number;
+  status: 'running' | 'done';
+  note?: string;
+}
+
+/** Live pricing / payment outcomes tied to the ledger. */
+export interface PaymentEvent {
+  id: string;
+  at: string;
+  contactName: string;
+  kind: 'invoice_sent' | 'checkout_started' | 'paid' | 'failed' | 'refunded';
+  amount: number;
+  currency: string;
+  detail?: string;
+}
+
 export interface MasteryState {
   scoredCalls: ScoredCallRef[];
   commitments: Commitment[];
@@ -95,10 +142,12 @@ export interface MasteryState {
   incidents: IncidentNote[];
   witnessReviews: WitnessReview[];
   liveCustomer: boolean;
-  /** Paid-ask streak (consecutive weeks with ≥1 money ask). */
   paidAskWeeks: string[];
-  /** Learned-Friday streak (weeks with ≥1 scored call + notes). */
   learnedFridayWeeks: string[];
+  usageSnapshots: UsageSnapshot[];
+  experiments: Experiment[];
+  distributionTests: DistributionTest[];
+  payments: PaymentEvent[];
 }
 
 export function blankMastery(): MasteryState {
@@ -112,6 +161,10 @@ export function blankMastery(): MasteryState {
     liveCustomer: false,
     paidAskWeeks: [],
     learnedFridayWeeks: [],
+    usageSnapshots: [],
+    experiments: [],
+    distributionTests: [],
+    payments: [],
   };
 }
 
@@ -156,6 +209,37 @@ export function witnessProgress(m: MasteryState) {
 export function killOverdue(m: MasteryState, now = new Date()): boolean {
   if (!m.killCriteria?.deadline) return false;
   return new Date(m.killCriteria.deadline).getTime() < now.getTime();
+}
+
+export function cac(d: DistributionTest): number | null {
+  if (d.customers <= 0) return null;
+  return Math.round((d.spend / d.customers) * 100) / 100;
+}
+
+export function activationRate(u: UsageSnapshot): number | null {
+  if (u.signedUp <= 0) return null;
+  return Math.round((u.activated / u.signedUp) * 1000) / 10;
+}
+
+export function week1ReturnRate(u: UsageSnapshot): number | null {
+  if (u.activated <= 0) return null;
+  return Math.round((u.returnedWeek1 / u.activated) * 1000) / 10;
+}
+
+function postShip(stage: string): boolean {
+  const idx = STAGE_ORDER.indexOf(stage as MasteryStageId);
+  return idx >= STAGE_ORDER.indexOf('ship') || stage === 'map';
+}
+
+export function latestUsage(m: MasteryState): UsageSnapshot | null {
+  return m.usageSnapshots[0] ?? null;
+}
+
+export function usageStale(m: MasteryState, now = new Date()): boolean {
+  const u = latestUsage(m);
+  if (!u) return true;
+  const age = now.getTime() - new Date(u.at).getTime();
+  return age > MASTERY_DEFAULTS.usageStaleDays * 86400000;
 }
 
 export type GateFinding = {
@@ -275,6 +359,128 @@ export function evaluateGates(
     detail: `${asks} money asks · ${won} won · ${m.commitments.length} total (money/time/reputation).`,
   });
 
+  // --- Post-ship PMF signal loops ---
+  const needUsage = m.liveCustomer || postShip(currentStage) || won > 0;
+  if (!needUsage) {
+    findings.push({
+      id: 'usage',
+      severity: 'ok',
+      title: 'Usage / retention',
+      detail: 'Idle until you ship or win a paying user—then log activation & week-1 return.',
+    });
+  } else if (!m.usageSnapshots.length) {
+    findings.push({
+      id: 'usage',
+      severity: m.liveCustomer ? 'block' : 'warn',
+      title: 'Usage / retention',
+      detail: 'No usage snapshot. Log signed-up, activated, week-1 return, churn reasons—behavior beats interviews.',
+    });
+  } else if (usageStale(m, now)) {
+    const u = latestUsage(m)!;
+    findings.push({
+      id: 'usage',
+      severity: 'warn',
+      title: 'Usage / retention',
+      detail: `Latest snapshot ${u.at.slice(0, 10)} is stale (>${MASTERY_DEFAULTS.usageStaleDays}d). Act ${activationRate(u) ?? '?'}% · W1 ${week1ReturnRate(u) ?? '?'}%.`,
+    });
+  } else {
+    const u = latestUsage(m)!;
+    findings.push({
+      id: 'usage',
+      severity: 'ok',
+      title: 'Usage / retention',
+      detail: `${u.cohortLabel}: act ${activationRate(u) ?? '?'}% · W1 return ${week1ReturnRate(u) ?? '?'}% · churned ${u.churned}.`,
+    });
+  }
+
+  const needExp = postShip(currentStage) || research >= 3 || m.liveCustomer;
+  const decided = m.experiments.filter((e) => e.status !== 'running');
+  if (!needExp) {
+    findings.push({
+      id: 'experiments',
+      severity: 'ok',
+      title: 'Experiment registry',
+      detail: 'Idle early—after research depth or ship, run hypothesis → metric → keep/kill.',
+    });
+  } else if (!m.experiments.length) {
+    findings.push({
+      id: 'experiments',
+      severity: 'warn',
+      title: 'Experiment registry',
+      detail: 'No experiments logged. Register one hypothesis with a leading metric and sample size.',
+    });
+  } else if (!decided.length) {
+    findings.push({
+      id: 'experiments',
+      severity: 'warn',
+      title: 'Experiment registry',
+      detail: `${m.experiments.length} running, 0 decided. Kill or keep with evidence—don’t accumulate eternal tests.`,
+    });
+  } else {
+    findings.push({
+      id: 'experiments',
+      severity: 'ok',
+      title: 'Experiment registry',
+      detail: `${m.experiments.length} total · ${decided.length} decided (keep/kill/inconclusive).`,
+    });
+  }
+
+  const needDist =
+    postShip(currentStage) ||
+    stageIdx >= STAGE_ORDER.indexOf('beachhead') ||
+    asks > 0;
+  if (!needDist && stageIdx < STAGE_ORDER.indexOf('beachhead')) {
+    findings.push({
+      id: 'distribution',
+      severity: 'ok',
+      title: 'Distribution test',
+      detail: 'Idle until beachhead—then one channel, spend, responses, customers.',
+    });
+  } else if (!m.distributionTests.length) {
+    findings.push({
+      id: 'distribution',
+      severity: 'warn',
+      title: 'Distribution test',
+      detail: 'No channel test. Pick one channel; log spend, responses, customers (CAC).',
+    });
+  } else {
+    const last = m.distributionTests[0]!;
+    const c = cac(last);
+    findings.push({
+      id: 'distribution',
+      severity: 'ok',
+      title: 'Distribution test',
+      detail: `${last.channel}: $${last.spend} → ${last.responses} responses → ${last.customers} customers${c != null ? ` · CAC $${c}` : ''}.`,
+    });
+  }
+
+  const paid = m.payments.filter((p) => p.kind === 'paid').length;
+  if (asks === 0 && paid === 0) {
+    findings.push({
+      id: 'pricing',
+      severity: 'ok',
+      title: 'Live pricing / payments',
+      detail: 'Idle until money asks—then invoice/checkout outcomes on the ledger.',
+    });
+  } else if (asks > 0 && m.payments.length === 0) {
+    findings.push({
+      id: 'pricing',
+      severity: 'warn',
+      title: 'Live pricing / payments',
+      detail: `${asks} money ask(s) but no invoice/checkout/paid events. Log payment outcomes.`,
+    });
+  } else {
+    const revenue = m.payments
+      .filter((p) => p.kind === 'paid')
+      .reduce((s, p) => s + p.amount, 0);
+    findings.push({
+      id: 'pricing',
+      severity: paid > 0 ? 'ok' : 'warn',
+      title: 'Live pricing / payments',
+      detail: `${m.payments.length} payment event(s) · ${paid} paid · ~${revenue} collected.`,
+    });
+  }
+
   findings.push({
     id: 'streaks',
     severity: 'ok',
@@ -290,16 +496,18 @@ export function masteryDeskLines(m: MasteryState, stageId: string): string[] {
   const gates = evaluateGates(m, stageId);
   const blocks = gates.filter((g) => g.severity === 'block');
   const warns = gates.filter((g) => g.severity === 'warn');
+  const u = latestUsage(m);
   return [
     'MASTERY BRIDGE · real stakes, not stars',
     `This week: ${callsInWeek(m).length}/${MASTERY_DEFAULTS.minScoredCallsPerWeek} scored live calls (transcript + notes required).`,
-    `Commitments: ${m.commitments.filter((c) => c.status === 'won').length} won · Kill criteria: ${m.killCriteria ? 'set' : 'missing'} · Runway: ${runwayMonths(m.runway) ?? 'unset'} mo.`,
-    `Witness: ${witnessProgress(m).callPasses}/${MASTERY_DEFAULTS.witnessCallReviewsNeeded} call + ${witnessProgress(m).salesPasses}/${MASTERY_DEFAULTS.witnessSalesReviewsNeeded} sales passes.`,
+    `Commitments: ${m.commitments.filter((c) => c.status === 'won').length} won · Kill: ${m.killCriteria ? 'set' : 'missing'} · Runway: ${runwayMonths(m.runway) ?? 'unset'} mo.`,
+    `Signal loops: usage ${m.usageSnapshots.length} · experiments ${m.experiments.length} · channels ${m.distributionTests.length} · payments ${m.payments.length}${u ? ` · act ${activationRate(u) ?? '?'}%` : ''}.`,
+    `Witness: ${witnessProgress(m).callPasses}/${MASTERY_DEFAULTS.witnessCallReviewsNeeded} call + ${witnessProgress(m).salesPasses}/${MASTERY_DEFAULTS.witnessSalesReviewsNeeded} sales.`,
     blocks.length
       ? `Blocked: ${blocks.map((b) => b.title).join('; ')}`
       : warns.length
         ? `Watch: ${warns.map((w) => w.title).join('; ')}`
-        : 'No hard blocks—keep the weekly loop and ledger honest.',
-    'The fieldtown-outreach agent owns the live ledger. The game trains judgment; these gates grade reality.',
+        : 'No hard blocks—keep weekly calls and product signals honest.',
+    'The fieldtown-outreach agent owns the live ledger. Conversations + usage + experiments + channels + payments.',
   ];
 }

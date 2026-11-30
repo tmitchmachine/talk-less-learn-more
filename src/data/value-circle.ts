@@ -242,7 +242,7 @@ export function outreachDeskLines(step: string): string[] {
     `Ask about: ${stage.doAsk[0]}`,
     `Never ask: ${stage.dontAsk[0]}`,
     'Real Zoom / Google Meet scheduling lives in the fieldtown-outreach agent. Use the stage id when you draft outreach so the ask matches the circle.',
-    'After calls: prepare questions → transcript → auto-notes → value score. Mastery bridge adds weekly call quotas, commitment ledger, kill criteria, runway, ops incidents, and external witness reviews.',
+    'After calls: prepare questions → transcript → auto-notes → value score. Mastery bridge adds weekly call quotas, commitment ledger, kill criteria, runway, ops, witness—and post-ship PMF signals (usage/retention, experiments, distribution CAC, live payments).',
     'Open Journal → Mastery for the practice checklist. Stars train judgment; the bridge grades live stakes.',
   ];
 }
