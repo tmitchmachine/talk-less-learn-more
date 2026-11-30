@@ -19,7 +19,7 @@ interface Item {
   marker?: Phaser.GameObjects.Sprite;
 }
 
-type GateName = 'east' | 'south';
+type GateName = 'east' | 'south' | 'west';
 type Keys = Record<'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'W' | 'A' | 'S' | 'D' | 'E' | 'SPACE' | 'ENTER' | 'J' | 'ESC', Phaser.Input.Keyboard.Key>;
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +34,8 @@ const TIPS = [
   'Echo their last words. Boomerang their questions. Trail off like Columbo.',
   'Watch what people do. Don’t believe what they say they do, or will do.',
   'Start broad, then narrow. That’s the funnel.',
+  'Compliments and waitlists are cheap. Ask for a commitment.',
+  'Match the playbook to the risk: workflow, demand, feasibility, or network.',
 ];
 
 export class TownScene extends Phaser.Scene {
@@ -48,8 +50,8 @@ export class TownScene extends Phaser.Scene {
   private cine = false;
   private wired = false;
   private solids!: Phaser.Physics.Arcade.StaticGroup;
-  private gates: Record<GateName, { img: Phaser.GameObjects.Image; zone: Phaser.GameObjects.Zone }[]> = { east: [], south: [] };
-  private gateOpen: Record<GateName, boolean> = { east: false, south: false };
+  private gates: Record<GateName, { img: Phaser.GameObjects.Image; zone: Phaser.GameObjects.Zone }[]> = { east: [], south: [], west: [] };
+  private gateOpen: Record<GateName, boolean> = { east: false, south: false, west: false };
   private joy = { on: false, sx: 0, sy: 0, dx: 0, dy: 0, t: 0, moved: false };
   private labMarker!: Phaser.GameObjects.Sprite;
   private tipIndex = 0;
@@ -66,8 +68,8 @@ export class TownScene extends Phaser.Scene {
     this.cine = false;
     this.items = [];
     this.near = null;
-    this.gates = { east: [], south: [] };
-    this.gateOpen = { east: false, south: false };
+    this.gates = { east: [], south: [], west: [] };
+    this.gateOpen = { east: false, south: false, west: false };
     this.glowing = null;
     this.glowFx = null;
     document.body.dataset.scene = 'town';
@@ -131,16 +133,20 @@ export class TownScene extends Phaser.Scene {
     }
     this.ambience(water, flowers);
     // Barricades
-    for (const g of ['east', 'south'] as GateName[]) {
+    for (const g of ['east', 'south', 'west'] as GateName[]) {
       for (const [tx, ty] of town.gates[g]) {
         const img = this.add.image(tx * T + 8, ty * T + 16, 'barricade').setOrigin(0.5, 1).setDepth(ty * T + 16);
         const zone = this.solid(tx * T, ty * T, T, T);
         this.gates[g].push({ img, zone });
       }
       const [gx, gy] = town.gates[g][0];
+      const sign =
+        g === 'east' ? 'ROAD CLOSED. Mae will open the east road after your paper test with Len.'
+        : g === 'south' ? 'ROAD CLOSED. Mae will open the south road after your session with Theo.'
+        : 'ROAD CLOSED. Mae will open the west garage after your paid pilot with Len.';
       this.items.push({
         id: `gate-${g}`, x: gx * T + 8, y: gy * T + 16, label: 'Read the sign',
-        act: () => ui.dialog([{ name: 'Road sign', text: g === 'east' ? 'ROAD CLOSED. Mae will open the east road after your paper test with Len.' : 'ROAD CLOSED. Mae will open the south road after your session with Theo.' }]),
+        act: () => ui.dialog([{ name: 'Road sign', text: sign }]),
       });
     }
 
@@ -368,9 +374,12 @@ export class TownScene extends Phaser.Scene {
     ui.hudUpdate();
     const eastJust = open('theo') && !this.gateOpen.east;
     const southJust = open('priya') && !this.gateOpen.south;
-    const animateOne = animate && Number(eastJust) + Number(southJust) === 1;
+    const westJust = open('nova') && !this.gateOpen.west;
+    const opening = [eastJust, southJust, westJust].filter(Boolean).length;
+    const animateOne = animate && opening === 1;
     if (eastJust) this.openGate('east', animateOne);
     if (southJust) this.openGate('south', animateOne && !eastJust);
+    if (westJust) this.openGate('west', animateOne && !eastJust && !southJust);
   }
 
   private openGate(g: GateName, animate: boolean) {
@@ -394,7 +403,12 @@ export class TownScene extends Phaser.Scene {
           em.explode(18, tx, ty - 8);
           sfx.unlock();
           remove();
-          ui.toast(g === 'east' ? 'The east road to the clinic is open!' : 'The south road to Kite Bank is open!', 'good');
+          ui.toast(
+            g === 'east' ? 'The east road to the clinic is open!'
+            : g === 'south' ? 'The south road to Kite Bank is open!'
+            : 'The west road to Nova’s garage is open!',
+            'good',
+          );
           this.time.delayedCall(1100, () => {
             em.destroy();
             cam.pan(this.player.x, this.player.y, 700, 'Sine.easeInOut', true, (_c2: Phaser.Cameras.Scene2D.Camera, p2: number) => {

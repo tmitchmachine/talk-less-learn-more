@@ -1,4 +1,4 @@
-// Every rule, example and quote in the game comes from these Nielsen Norman Group articles.
+// Lessons come from Nielsen Norman Group articles (Act 1) and classic 0–1 startup practice (Act 2).
 export const SRC = {
   u101: { t: 'Usability 101: Introduction to Usability', u: 'https://www.nngroup.com/articles/usability-101-introduction-to-usability/' },
   interviews: { t: 'User Interviews 101', u: 'https://www.nngroup.com/articles/user-interviews/' },
@@ -12,6 +12,12 @@ export const SRC = {
   thinking: { t: 'Design Thinking 101', u: 'https://www.nngroup.com/articles/design-thinking/' },
   cheat: { t: 'UX Research Cheat Sheet', u: 'https://www.nngroup.com/articles/ux-research-cheat-sheet/' },
   problem: { t: 'Problem Statements in UX Discovery', u: 'https://www.nngroup.com/articles/problem-statements/' },
+  // Act 2 · 0–1 startup practice (not NN/g)
+  momtest: { t: 'The Mom Test (Rob Fitzpatrick)', u: 'https://www.momtestbook.com/' },
+  lean: { t: 'The Lean Startup (Eric Ries)', u: 'https://theleanstartup.com/principles' },
+  zero: { t: 'Zero to One (Peter Thiel)', u: 'https://www.penguinrandomhouse.com/books/234226/zero-to-one-by-peter-thiel-with-blake-masters/' },
+  running: { t: 'Running Lean (Ash Maurya)', u: 'https://leanstack.com/running-lean-book' },
+  traction: { t: 'Traction (Weinberg & Mares)', u: 'https://tractionbook.com/' },
 } as const;
 
 export type SrcKey = keyof typeof SRC;

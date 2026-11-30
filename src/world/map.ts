@@ -15,7 +15,7 @@ export interface Town {
   buildings: Placed[];
   props: Placed[];
   npcs: Spot[];
-  gates: { east: [number, number][]; south: [number, number][] };
+  gates: { east: [number, number][]; south: [number, number][]; west: [number, number][] };
   start: { tx: number; ty: number };
   labDoor: { tx: number; ty: number };
   board: { tx: number; ty: number };
@@ -54,6 +54,9 @@ export function buildTown(): Town {
   for (let y = 2; y <= 13; y++) if (y !== 10 && y !== 11) set(27, y, TILE.hedge);
   for (let x = 21; x <= 37; x++) set(x, 14, TILE.hedge);
   for (let y = 14; y <= 27; y++) if (y !== 21 && y !== 22) set(21, y, TILE.hedge);
+  // North-west spur to Nova's garage (opens after the paid pilot)
+  for (let x = 2; x <= 8; x++) if (x !== 5 && x !== 6) set(x, 5, TILE.hedge);
+  rect(5, 3, 2, 7, TILE.path);
 
   // Buildings (top-left tile) and their footprints
   const buildings: Placed[] = [
@@ -61,10 +64,11 @@ export function buildTown(): Town {
     { key: 'b-clinic', tx: 30, ty: 3 },
     { key: 'b-bank', tx: 28, ty: 16 },
     { key: 'b-truck', tx: 4, ty: 19 },
-    { key: 'b-house1', tx: 3, ty: 3 },
+    { key: 'b-house1', tx: 10, ty: 3 },
     { key: 'b-house2', tx: 10, ty: 14 },
+    { key: 'b-garage', tx: 2, ty: 2 },
   ];
-  reserve(16, 1, 8, 7); reserve(29, 2, 7, 6); reserve(27, 15, 7, 6); reserve(3, 18, 5, 4); reserve(2, 2, 6, 6); reserve(9, 13, 6, 5);
+  reserve(16, 1, 8, 7); reserve(29, 2, 7, 6); reserve(27, 15, 7, 6); reserve(3, 18, 5, 4); reserve(9, 2, 6, 6); reserve(9, 13, 6, 5); reserve(1, 1, 7, 6);
 
   const props: Placed[] = [
     { key: 'board', tx: 15, ty: 8 },
@@ -84,11 +88,14 @@ export function buildTown(): Town {
     { id: 'mae', tx: 22, ty: 9, face: 'down' },
     { id: 'rosa', tx: 8, ty: 22, face: 'down' },
     { id: 'len', tx: 11, ty: 21, face: 'left' },
+    { id: 'sam', tx: 10, ty: 23, face: 'up' },
     { id: 'theo', tx: 35, ty: 8, face: 'left' },
     { id: 'priya', tx: 33, ty: 20, face: 'down' },
+    { id: 'nova', tx: 6, ty: 4, face: 'down' },
+    { id: 'mira', tx: 18, ty: 11, face: 'down' },
     { id: 'ivy', tx: 16, ty: 12, face: 'right' },
     { id: 'pete', tx: 24, ty: 12, face: 'left' },
-    { id: 'nia', tx: 5, ty: 13, face: 'down' },
+    { id: 'nia', tx: 7, ty: 15, face: 'down' },
     { id: 'gus', tx: 20, ty: 26, face: 'left' },
   ];
   for (const n of npcs) reserve(n.tx - 1, n.ty - 1, 3, 3);
@@ -96,6 +103,7 @@ export function buildTown(): Town {
   reserve(18, 22, 4, 6); // walkway from the south road to Gus at the pond
   reserve(28, 7, 10, 7); // clinic yard
   reserve(22, 15, 16, 10); // bank yard (keeps the district open to explore)
+  reserve(1, 1, 8, 7); // garage yard
 
   // Scatter trees and flowers on unreserved grass
   for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
@@ -110,7 +118,11 @@ export function buildTown(): Town {
     buildings,
     props,
     npcs,
-    gates: { east: [[27, 10], [27, 11]], south: [[21, 21], [21, 22]] },
+    gates: {
+      east: [[27, 10], [27, 11]],
+      south: [[21, 21], [21, 22]],
+      west: [[5, 5], [6, 5]],
+    },
     start: { tx: 20, ty: 10 },
     labDoor: { tx: 20, ty: 7 },
     board: { tx: 15, ty: 8 },

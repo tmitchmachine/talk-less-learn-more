@@ -642,6 +642,15 @@ export function makeBuildings(scene: Phaser.Scene) {
       paint(ctx, 0, 0, r, d);
     });
   }
+  // Garage / deep-tech workshop: 64x48
+  canvasTex(scene, 'b-garage', 64, 48, (ctx) => {
+    const r: Rect[] = [[2, 16, 60, 30, '#8a9098'], [6, 4, 52, 14, '#5a6570'], [0, 14, 64, 4, '#3a424a']];
+    const d: Rect[] = [[2, 42, 60, 4, '#6a7078'], [10, 20, 28, 22, '#2a3038'], [12, 22, 24, 18, '#1a1e24']];
+    d.push([14, 24, 8, 6, '#6aa6e0'], [24, 24, 8, 6, '#6aa6e0'], [16, 26, 4, 2, '#d7eef7']);
+    d.push([44, 22, 12, 10, '#3a3f4a'], [46, 24, 8, 6, '#f6d865'], [48, 26, 4, 2, '#fff6c8']);
+    d.push([42, 8, 10, 4, '#2a6f7a'], [44, 9, 6, 2, '#a9e0b8']);
+    paint(ctx, 0, 0, r, d);
+  });
   // Barricade 16x16
   canvasTex(scene, 'barricade', 16, 16, (ctx) => {
     paint(ctx, 0, 0, [[2, 9, 2, 6, '#7a4b2a'], [12, 9, 2, 6, '#7a4b2a'], [0, 4, 16, 6, '#f2f2f2'], [7, 0, 2, 3, '#e8742f']],

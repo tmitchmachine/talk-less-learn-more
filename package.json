@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A top-down pixel RPG about talking to customers well, built from Nielsen Norman Group research articles.",
+  "description": "A top-down pixel RPG about 0–1: UX research (NN/g) plus market, pay, deep tech, and network-effect playbooks.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

@@ -1,27 +1,37 @@
 # Talk Less, Learn More
 
-A top-down pixel RPG about talking to customers well. You play a new researcher in Fieldtown. Start with a problem statement, discover with market vendors, define, ideate, test on paper, then run a usability test and a design review for other clients. Every line you say changes what you learn.
+A top-down pixel RPG about going from **0 to 1**. Act 1 teaches you to talk to customers well (Nielsen Norman Group research practice). Act 2 covers what UX discovery alone can’t: beachhead markets, buyers vs users, paid pilots, deep-tech feasibility, and network-effect products.
 
-All the lessons in the game come from [Nielsen Norman Group](https://www.nngroup.com) articles. This is an unofficial study game and is not affiliated with or endorsed by NN/g.
+You play a new researcher in Fieldtown. Start with a problem statement, discover with market vendors, define, ideate, test on paper, run usability and design-review sessions, then leave the lab to prove a company can form. Every line you say changes what you learn.
+
+Act 1 lessons come from [Nielsen Norman Group](https://www.nngroup.com) articles. Act 2 draws on classic 0–1 startup practice (*The Mom Test*, *The Lean Startup*, *Zero to One*, *Running Lean*, *Traction*). This is an unofficial study game and is not affiliated with or endorsed by NN/g or those authors.
 
 ## How it plays
 
 - **Explore Fieldtown.** Walk with arrow keys or WASD, or drag anywhere on a touchscreen. Press E or Space (or tap the prompt) to talk.
-- **Run sessions.** Each customer conversation is a series of turns. Pick what to say with 1–4 or a tap. Staying silent is often one of your options.
+- **Run sessions.** Each conversation is a series of turns. Pick what to say with 1–4 or a tap. Staying silent is often one of your options.
   - **Openness:** drops when you lead, pitch or interrupt. At zero, the customer leaves.
   - **Insight:** rises when the customer tells you what really happens. Strong moves record what you heard.
   - **Bias:** rises when your words end up in their mouth. Your score loses half a point for every point of bias.
   - **Debrief:** after a starred customer session, tell the team or park each note. Only a correct call pins it.
   - **Choice timer:** 25 seconds. When it runs out, you stay quiet. You can turn the timer off in Settings.
-- **Unlock the town.** Earn at least one star on each step to open the next. The east road opens after Len’s paper test; the south road after Theo.
+- **Unlock the town.** Earn at least one star on each step to open the next. The east road opens after Len’s paper test; the south road after Theo; the west garage after the paid pilot.
 - **Sort the wall.** In the lab, sort falling observations into the five quality components of usability (learnability, efficiency, memorability, errors, satisfaction), plus utility.
-- **Collect moves.** Strong techniques you use (Echo, Boomerang, Columbo, the funnel, and others) go into your journal, with links to the source articles.
+- **Collect moves.** Strong techniques you use go into your journal, with links to the source material.
+
+### Act 1 · Research loop
+Kickoff → Len → Rosa → Define → Ideate → Len paper test → Theo → Priya → Insight wall → Next cycle
+
+### Act 2 · Full 0–1
+Beachhead market → Sam (buyer) → Paid pilot with Len → Nova (deep tech) → Mira (network effects) → Playbook workshop
 
 - **Hear every line.** Characters speak their lines out loud, each with their own voice, and their portraits lip-sync. Press the speaker button (or L) to hear a line again. In Settings you can turn voices off, change their speed, or turn on “Read everything aloud” to also hear scene notes, your own lines, coaching tips and results.
 
 Progress saves automatically in your browser’s local storage. Use **Continue** on the title screen to pick up where you left off on this device. To move to another browser, open the pause menu (Esc) and choose **Export save code**, then **Load save code** on the other device (also available from the title screen).
 
 ## Sources
+
+### Act 1 · Nielsen Norman Group
 
 | Article | Used for |
 |---|---|
@@ -37,6 +47,16 @@ Progress saves automatically in your browser’s local storage. Use **Continue**
 | [Design Thinking 101](https://www.nngroup.com/articles/design-thinking/) | Empathize, define, ideate, prototype, test, implement |
 | [UX Research Cheat Sheet](https://www.nngroup.com/articles/ux-research-cheat-sheet/) | Discover, Explore, Test, Listen methods |
 | [Problem Statements in UX Discovery](https://www.nngroup.com/articles/problem-statements/) | Who / what / where / when / why; no solution in the statement |
+
+### Act 2 · 0–1 startup practice
+
+| Source | Used for |
+|---|---|
+| [The Mom Test](https://www.momtestbook.com/) | Commitments over compliments; current spend; buyer chats |
+| [The Lean Startup](https://theleanstartup.com/principles) | Paid pilots, success metrics, validated learning |
+| [Zero to One](https://www.penguinrandomhouse.com/books/234226/zero-to-one-by-peter-thiel-with-blake-masters/) | Deep tech / novel capability; feasibility before polish |
+| [Running Lean](https://leanstack.com/running-lean-book) | Beachhead markets; problem/solution fit sequencing |
+| [Traction](https://tractionbook.com/) | Distribution channels; dense cohorts for network effects |
 
 ## Development
 
@@ -59,6 +79,7 @@ Built with [Phaser 3](https://phaser.io), TypeScript and Vite. There are no imag
 |---|---|
 | `src/data/sessions.ts` | All sessions in play order (workshops and customers) |
 | `src/data/workshops.ts` | Kickoff, Define, Ideate and Next workshops with Mae |
+| `src/data/startup.ts` | Act 2: Beachhead, Sam, Pilot, Nova, Mira, Playbook |
 | `src/data/len.ts` | Len’s discovery interview and paper prototype test |
 | `src/data/claims.ts` | Debrief notes: tell the team or park it |
 | `src/data/steps.ts` | Ordered lifecycle steps and objectives |

@@ -14,4 +14,7 @@ export const CAST: Record<string, CastMember> = {
   ivy: { name: 'Ivy', look: { skin: '#f2d0b0', hair: '#b5462a', shirt: '#3a6fb0', pants: '#2b2f3a', style: 'long' } },
   pete: { name: 'Pete', look: { skin: '#c48e66', hair: '#d8d8d8', shirt: '#8a5a3a', pants: '#4a4a55', style: 'short' } },
   nia: { name: 'Nia', look: { skin: '#7b4a2e', hair: '#1f1a17', shirt: '#e0544a', pants: '#33405a', style: 'spiky' } },
+  sam: { name: 'Sam', look: { skin: '#a87850', hair: '#2a2218', shirt: '#3d5a4c', pants: '#2f3540', style: 'short' } },
+  nova: { name: 'Nova', look: { skin: '#c9a07a', hair: '#1a1a22', shirt: '#2a6f7a', pants: '#2b2f3a', style: 'spiky', glasses: true } },
+  mira: { name: 'Mira', look: { skin: '#8b5a3c', hair: '#c45a2a', shirt: '#1f2a44', pants: '#3a3550', style: 'long' } },
 };

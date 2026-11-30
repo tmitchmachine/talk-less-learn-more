@@ -46,7 +46,7 @@ export const NOTICEBOARD: string[] = [
   'Utility is a separate question: does it have the features people need? Useful = usability + utility.',
 ];
 
-const WORKSHOP_STEPS: StepId[] = ['kickoff', 'define', 'ideate', 'next'];
+const WORKSHOP_STEPS: StepId[] = ['kickoff', 'define', 'ideate', 'next', 'market', 'venture'];
 export const isWorkshopStep = (step: StepId | 'done') => step !== 'done' && WORKSHOP_STEPS.includes(step);
 
 /** Mae's lines keyed by the step she is briefing. */
@@ -100,13 +100,38 @@ export function maeLines(step: StepId | 'done', rank: string): string[] {
     ];
     case 'next': return [
       'Teams often return to empathize and define after a prototype is tested.',
-      'Plan the next cycle with me. Implement comes after the test; it doesn’t replace it.',
+      'Plan the next research cycle with me. Then we leave the lab playbook and cover the rest of 0–1.',
+    ];
+    case 'market': return [
+      'Act 2. UX discovery proved the handoff fails. It did not prove you have a company.',
+      'Come into the lab. Beachhead, distribution, and economics—with Jordan interrupting.',
+    ];
+    case 'sam': return [
+      'Len uses the stall. Sam buys the stock. Different jobs, different yes.',
+      'Sam is at the market near Len. Map who pays. Do not pitch.',
+    ];
+    case 'pilot': return [
+      'You know the pain and the buyer. Now ask for something expensive: money, time, or reputation.',
+      'Take a real paid-pilot ask back to Len. “Would you pay?” is still banned.',
+    ];
+    case 'nova': return [
+      'Not every 0–1 is a workflow interview. Nova’s garage is west—the road is open.',
+      'Her risk is physics. Don’t force a clipboard interview on a sensor.',
+    ];
+    case 'mira': return [
+      'Mira’s NightMarket only works if several stalls and hoppers show up together.',
+      'She’s at the plaza. One-on-one wishlists won’t fill an empty board.',
+    ];
+    case 'venture': return [
+      'Last workshop. You’ve seen workflow, demand, deep tech, and network-effect risks.',
+      'Come into the lab. We’ll pin which playbook fits which risk—and refuse the one-size-fits-all myth.',
     ];
     case 'done':
     default: return [
       `You did it. The team calls you: ${rank}.`,
+      'Act 1 taught you to talk less in research. Act 2 taught you to match the playbook to the risk.',
       'Replay any session to earn more stars. The strong moves you’ve collected are in your journal.',
-      'And next time you talk to a real customer: talk less, learn more.',
+      'And next time you build from zero: talk less, learn more—and pick the right kind of learning.',
     ];
   }
 }

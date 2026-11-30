@@ -14,6 +14,8 @@ const ROOMS: Record<Room, { wall: number; wall2: number; trim: number; floor: nu
   clinic: { wall: 0xcfe3e0, wall2: 0xbfd6d2, trim: 0x8aa7a2, floor: 0x8a9aa8, floor2: 0x7a8a98, frame: 0xf1efe8 },
   bank: { wall: 0x2d3e66, wall2: 0x283759, trim: 0x1b2540, floor: 0x3a3442, floor2: 0x332e3b, frame: 0xcfcac0 },
   lab: { wall: 0x5a3a22, wall2: 0x4a2e1a, trim: 0x3a2414, floor: 0xb08850, floor2: 0xa07a45, frame: 0xc9a36b },
+  garage: { wall: 0x5a6570, wall2: 0x4a545e, trim: 0x3a424a, floor: 0x3a3f4a, floor2: 0x2a3038, frame: 0x8a9098 },
+  plaza: { wall: 0x3a5a48, wall2: 0x2f4a3c, trim: 0x1f3a2c, floor: 0xcfc8b9, floor2: 0xaaa294, frame: 0xdcb880 },
 };
 
 export class ConversationScene extends Phaser.Scene {
@@ -163,6 +165,19 @@ export class ConversationScene extends Phaser.Scene {
       bg.fillStyle(0x5a3a22).fillRect(wx + 4 * u, wy + 4 * u, ww - 8 * u, wh - 8 * u);
       const cards = [0xf6d865, 0xef8fb0, 0xa9c7ff, 0xa9e0b8];
       cards.forEach((c, i) => bg.fillStyle(c).fillRect(wx + 6 * u + (i % 2) * 14 * u, wy + 6 * u + Math.floor(i / 2) * 12 * u, 12 * u, 10 * u));
+    } else if (this.s.room === 'garage') {
+      bg.fillStyle(0x1a1e24).fillRect(wx, wy, ww, wh);
+      bg.fillStyle(0xf6d865).fillRect(wx + 6 * u, wy + 4 * u, 10 * u, 8 * u);
+      bg.fillStyle(0x6aa6e0).fillRect(wx + 20 * u, wy + 6 * u, 14 * u, 10 * u);
+      bg.fillStyle(0x2a6f7a).fillRect(wx + 8 * u, wy + wh - 12 * u, 22 * u, 6 * u);
+      bg.fillStyle(0xa9e0b8).fillRect(wx + 10 * u, wy + wh - 10 * u, 8 * u, 2 * u);
+    } else if (this.s.room === 'plaza') {
+      bg.fillStyle(0x7eb8e8).fillRect(wx, wy, ww, wh);
+      bg.fillStyle(0xf4f8fb).fillRect(wx + 10 * u, wy + 4 * u, 16 * u, 5 * u);
+      bg.fillStyle(0x6dad5a).fillRect(wx, wy + wh - 10 * u, ww, 10 * u);
+      bg.fillStyle(0xe0b33a).fillRect(wx + 6 * u, wy + wh - 16 * u, 12 * u, 6 * u);
+      bg.fillStyle(0xd9534f).fillRect(wx + 28 * u, wy + wh - 14 * u, 10 * u, 5 * u);
+      bg.fillStyle(0x2a6f7a).fillRect(wx + 44 * u, wy + wh - 18 * u, 8 * u, 8 * u);
     } else {
       bg.fillStyle(0x9fd3e6).fillRect(wx, wy, ww, wh);
       bg.fillStyle(0xf4f8fb).fillRect(wx + 8 * u, wy + 8 * u, 14 * u, 4 * u).fillRect(wx + 12 * u, wy + 5 * u, 7 * u, 3 * u);
@@ -171,7 +186,11 @@ export class ConversationScene extends Phaser.Scene {
     }
     // Sunlight falling from the window across the room (the bank's one-way mirror stays dark)
     if (this.s.room !== 'bank') {
-      const c = this.s.room === 'truck' ? 0xffd8a0 : this.s.room === 'lab' ? 0xffe8c0 : 0xe8f4ff;
+      const c = this.s.room === 'truck' ? 0xffd8a0
+        : this.s.room === 'lab' ? 0xffe8c0
+        : this.s.room === 'garage' ? 0xffe08a
+        : this.s.room === 'plaza' ? 0xfff0c8
+        : 0xe8f4ff;
       const x0 = wx, x1 = wx + ww, yb = h, spread = w * 0.22;
       light.fillGradientStyle(c, c, c, c, 0.16, 0.16, 0, 0);
       light.fillTriangle(x0, wy + wh, x1, wy + wh, x0 - spread, yb);
@@ -218,6 +237,15 @@ export class ConversationScene extends Phaser.Scene {
         fg.fillStyle(col).fillRect(ix + ox * u, ty - 10 * u, 7 * u, 9 * u);
         fg.fillStyle(0x3a2f05, 0.35).fillRect(ix + (ox + 1) * u, ty - 7 * u, 5 * u, u);
       }
+    } else if (this.s.room === 'garage') {
+      fg.fillStyle(0x2a3038).fillRect(ix, ty - 14 * u, 20 * u, 14 * u);
+      fg.fillStyle(0x6aa6e0).fillRect(ix + 2 * u, ty - 12 * u, 8 * u, 6 * u);
+      fg.fillStyle(0xf6d865).fillRect(ix + 12 * u, ty - 10 * u, 6 * u, 6 * u);
+      fg.fillStyle(0xa9e0b8).fillRect(ix + 3 * u, ty - 4 * u, 14 * u, 2 * u);
+    } else if (this.s.room === 'plaza') {
+      fg.fillStyle(0x1f2a44).fillRect(ix, ty - 16 * u, 12 * u, 16 * u);
+      fg.fillStyle(0x86a6ff).fillRect(ix + 2 * u, ty - 14 * u, 8 * u, 12 * u);
+      fg.fillStyle(0xf6d865).fillRect(ix + 14 * u, ty - 10 * u, 7 * u, 9 * u);
     } else {
       for (const [ox, col] of [[0, 0x86a6ff], [9, 0xf6d865]] as const) {
         fg.fillStyle(0x1b1424).fillRect(ix + ox * u, ty - 12 * u, 7 * u, 12 * u);

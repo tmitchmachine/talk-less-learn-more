@@ -1,6 +1,7 @@
 import type { SrcKey } from './sources';
 import { KICKOFF, DEFINE, IDEATE, NEXT, KICKOFF_STATEMENT } from './workshops';
 import { LEN, LEN_PAPER } from './len';
+import { MARKET, SAM, PILOT, NOVA, MIRA, VENTURE } from './startup';
 
 export type Verdict = 'best' | 'ok' | 'bad';
 export type Mood = 'open' | 'neutral' | 'guarded' | 'confused';
@@ -35,7 +36,7 @@ export interface Session {
   goal: string;
   setup: string;
   place: string;
-  room: 'truck' | 'clinic' | 'bank' | 'lab';
+  room: 'truck' | 'clinic' | 'bank' | 'lab' | 'garage' | 'plaza';
   /** Cast id for portrait, voice and the NPC who starts it; defaults to id. */
   who?: string;
   mode?: 'workshop';
@@ -437,7 +438,10 @@ export const PRIYA: Session = {
 };
 
 /** Played order matches STEPS without the wall. */
-export const SESSIONS: Session[] = [KICKOFF, LEN, ROSA, DEFINE, IDEATE, LEN_PAPER, THEO, PRIYA, NEXT];
+export const SESSIONS: Session[] = [
+  KICKOFF, LEN, ROSA, DEFINE, IDEATE, LEN_PAPER, THEO, PRIYA, NEXT,
+  MARKET, SAM, PILOT, NOVA, MIRA, VENTURE,
+];
 
 /** Every strong move in the game, in the order players meet them. Collected in the journal. */
 export const MOVES: { tag: string; note: string; src: SrcKey | SrcKey[]; session: string }[] = (() => {
