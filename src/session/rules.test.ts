@@ -2,7 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { debriefClaims, sessionScore, sessionStars } from './rules';
 import { STEPS } from '../data/steps';
 import { SESSIONS } from '../data/sessions';
+import { VALUE_CIRCLE_STAGES, stageForStep } from '../data/value-circle';
 import { applySave, currentStep, exportSaveCode, migrate, open, parseSaveCode, progress, rankThresholds, state } from '../state';
+
+describe('value circle', () => {
+  it('covers every STEPS id except wall via relatedSteps', () => {
+    const covered = new Set(VALUE_CIRCLE_STAGES.flatMap((s) => [...s.relatedSteps]));
+    for (const id of STEPS) {
+      if (id === 'wall') continue;
+      expect(covered.has(id)).toBe(true);
+      expect(stageForStep(id)?.id).toBeTruthy();
+    }
+  });
+});
 
 describe('progress helpers via migrate and STEPS', () => {
   it('STEPS holds every SESSIONS id once, in order, plus wall', () => {

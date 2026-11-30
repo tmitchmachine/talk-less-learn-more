@@ -44,6 +44,7 @@ export const NOTICEBOARD: string[] = [
   'Usability is how easily people can successfully complete a task using an interface.',
   'It has five quality components: Learnability, Efficiency, Memorability, Errors, and Satisfaction.',
   'Utility is a separate question: does it have the features people need? Useful = usability + utility.',
+  'OUTREACH DESK · east of the lab plaza. Stage-matched Zoom / Google Meet asks via the fieldtown-outreach agent.',
 ];
 
 const WORKSHOP_STEPS: StepId[] = ['kickoff', 'define', 'ideate', 'next', 'market', 'venture', 'ship', 'runway', 'mastery'];
@@ -133,6 +134,7 @@ export function maeLines(step: StepId | 'done', rank: string): string[] {
     case 'dana': return [
       'Len was warm. Dana got the intro and has eight minutes.',
       'Flower stall in the market. Sell: diagnose, handle “we already text,” close with terms.',
+      'After this, the outreach desk can draft real sales calls—same rules, live calendars.',
     ];
     case 'riley': return [
       'You need someone who can ship and sit Friday failures.',
@@ -159,6 +161,7 @@ export function maeLines(step: StepId | 'done', rank: string): string[] {
       `You did it. The team calls you: ${rank}.`,
       'Act 1: talk less in research. Act 2: match playbook to risk. Act 3: ship, sell, team, money, ops.',
       'The game trained judgment. Real Fridays still grade you.',
+      'When you’re ready for real customers: the outreach desk by the lab maps your stage to Zoom or Google Meet asks—same value circle, live people.',
       'Replay any session to earn more stars. Strong moves are in your journal.',
     ];
   }

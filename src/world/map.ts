@@ -19,6 +19,7 @@ export interface Town {
   start: { tx: number; ty: number };
   labDoor: { tx: number; ty: number };
   board: { tx: number; ty: number };
+  outreachDesk: { tx: number; ty: number };
 }
 
 export function buildTown(): Town {
@@ -72,6 +73,7 @@ export function buildTown(): Town {
 
   const props: Placed[] = [
     { key: 'board', tx: 15, ty: 8 },
+    { key: 'desk', tx: 25, ty: 9 },
     { key: 'lamp', tx: 14, ty: 12 },
     { key: 'lamp', tx: 25, ty: 8 },
     { key: 'bench', tx: 22, ty: 12 },
@@ -83,6 +85,7 @@ export function buildTown(): Town {
     { key: 'crate', tx: 12, ty: 24 },
     { key: 'pot', tx: 34, ty: 7 },
   ];
+  reserve(24, 8, 3, 3); // outreach desk walk clear
 
   const npcs: Spot[] = [
     { id: 'mae', tx: 22, ty: 9, face: 'down' },
@@ -129,5 +132,6 @@ export function buildTown(): Town {
     start: { tx: 20, ty: 10 },
     labDoor: { tx: 20, ty: 7 },
     board: { tx: 15, ty: 8 },
+    outreachDesk: { tx: 25, ty: 9 },
   };
 }

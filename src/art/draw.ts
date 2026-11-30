@@ -663,6 +663,10 @@ export function makeBuildings(scene: Phaser.Scene) {
     [[2, 2, 20, 10, '#c9a36b'], [4, 3, 5, 4, '#f6d865'], [11, 4, 5, 4, '#ef8fb0'], [17, 3, 4, 4, '#a9c7ff'], [6, 8, 5, 3, '#a9e0b8'], [13, 8, 6, 3, '#f6d865']]));
   canvasTex(scene, 'crate', 14, 12, (ctx) => paint(ctx, 0, 0, [[1, 1, 12, 10, '#a67a4c']], [[1, 5, 12, 1, '#7a5432'], [6, 1, 1, 10, '#7a5432'], [2, 2, 3, 2, '#6dad5a'], [8, 7, 3, 3, '#d9534f']]));
   canvasTex(scene, 'pot', 10, 12, (ctx) => paint(ctx, 0, 0, [[2, 6, 6, 5, '#b5603a'], [1, 1, 8, 6, '#3d7a3a']], [[3, 2, 2, 2, '#ef8fb0'], [6, 3, 2, 2, '#f6d865']]));
+  // Outreach desk: wood top + laptop screen (value-circle companion agent)
+  canvasTex(scene, 'desk', 22, 14, (ctx) => paint(ctx, 0, 0,
+    [[1, 6, 20, 5, '#6b4428'], [2, 11, 3, 3, '#4a2e1a'], [17, 11, 3, 3, '#4a2e1a'], [6, 2, 10, 6, '#2a3140']],
+    [[7, 3, 8, 4, '#7ec8e3'], [1, 6, 20, 1, '#8a5a32'], [8, 1, 6, 1, '#3a4250']]));
   canvasTex(scene, 'shadow', 12, 5, (ctx) => { ctx.fillStyle = 'rgba(10,12,20,.28)'; ctx.fillRect(2, 0, 8, 1); ctx.fillRect(0, 1, 12, 3); ctx.fillRect(2, 4, 8, 1); });
   canvasTex(scene, 'spark', 3, 3, (ctx) => { ctx.fillStyle = '#fff6c8'; ctx.fillRect(1, 0, 1, 3); ctx.fillRect(0, 1, 3, 1); });
   canvasTex(scene, 'note', 8, 8, (ctx) => paint(ctx, 0, 0, [[0, 0, 8, 8, '#f6d865']], [[6, 6, 2, 2, '#d9b94a'], [1, 2, 5, 1, '#3a2f05'], [1, 4, 4, 1, '#3a2f05']], null));

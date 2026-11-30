@@ -4,6 +4,7 @@ import { SOLID_TILES, TILE, TREE_KINDS, makeGroundDetail, mulberry32, type Emote
 import { CAST } from '../data/cast';
 import { SESSIONS, sessionWho, type Session } from '../data/sessions';
 import { NOTICEBOARD, TOWNSFOLK, isWorkshopStep, maeLines } from '../data/townsfolk';
+import { outreachDeskLines } from '../data/value-circle';
 import { currentStep, objective, open, rank, resetSave, save, state } from '../state';
 import type { StepId } from '../data/steps';
 import { ui } from '../ui/ui';
@@ -169,8 +170,16 @@ export class TownScene extends Phaser.Scene {
       this.items.push({ id: n.id, x, y: y + 4, label: `Talk to ${name}`, act, npc: s, marker });
     }
 
-    // Notice board and lab door
+    // Notice board, outreach desk, and lab door
     this.items.push({ id: 'board', x: town.board.tx * T + 8, y: town.board.ty * T + 16, label: 'Read the notice board', act: () => ui.dialog(NOTICEBOARD.map((text, i) => ({ name: i === 0 ? 'Notice board' : 'Usability 101', text }))) });
+    const od = town.outreachDesk;
+    this.items.push({
+      id: 'outreach-desk',
+      x: od.tx * T + 8,
+      y: od.ty * T + 16,
+      label: 'Use the outreach desk',
+      act: () => this.outreachDesk(),
+    });
     const lx = town.labDoor.tx * T, ly = town.labDoor.ty * T;
     this.items.push({ id: 'lab', x: lx, y: ly + 2, label: 'Enter the lab', act: () => this.labDoor() });
     this.labMarker = this.add.sprite(lx, ly - 22, 'emotes', 'excl').setDepth(9999).setVisible(false);
@@ -437,6 +446,15 @@ export class TownScene extends Phaser.Scene {
     this.player.setVelocity(0);
     sfx.talk();
     void it.act();
+  }
+
+  private async outreachDesk() {
+    const step = currentStep();
+    const lines = outreachDeskLines(step === 'done' ? 'mastery' : step);
+    await ui.dialog(lines.map((text, i) => ({
+      name: i === 0 ? 'Outreach desk' : 'Value circle',
+      text,
+    })));
   }
 
   private async talkMae() {

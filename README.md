@@ -30,6 +30,9 @@ Beachhead → Sam (buyer) → Paid pilot → Nova (deep tech) → Mira (networks
 ### Act 3 · Company-building
 Ship → Dana (sell) → Riley (team) → Vesper (raise) → Economics → Rosa ops → Mastery map
 
+### Real outreach (companion agent)
+The **Outreach desk** east of the lab plaza shows which value-circle stage matches your current step. The sibling Agent SDK project `fieldtown-outreach/` drafts stage-aware messages and creates **Zoom** or **Google Meet** links (dry-run without calendar secrets). Same 0–1 map as the game—live customers.
+
 Progress auto-saves locally. Export/load a save code from the pause menu to move devices.
 
 ## Sources
@@ -64,6 +67,8 @@ Built with Phaser 3, TypeScript, and Vite. Art and audio are generated in code (
 | `src/data/len.ts` | Len interview + paper test |
 | `src/data/claims.ts` | Tell / park debrief |
 | `src/data/steps.ts` | Lifecycle steps |
+| `src/data/value-circle.ts` | Full map for outreach desk + agent |
+| `fieldtown-outreach/` | Meet/Zoom outreach agent |
 | `src/session/` | Runner + scoring |
 | `src/world/map.ts` | Fieldtown |
 
