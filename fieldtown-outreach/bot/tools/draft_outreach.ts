@@ -1,6 +1,8 @@
 import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
+import { evaluateGates, killOverdue } from "../lib/mastery.js";
+import { loadMastery } from "../lib/mastery-store.js";
 import {
   FOUNDER_STAGE_KEY,
   STAGE_IDS,
@@ -68,6 +70,10 @@ export default defineTool({
       `[your name]`,
     ].join("\n");
 
+    const mastery = await loadMastery(ctx.host);
+    const gates = evaluateGates(mastery, stageId);
+    const overdue = killOverdue(mastery);
+
     return {
       stage: {
         id: stage.id,
@@ -92,9 +98,14 @@ export default defineTool({
         subject,
         bodySkeleton,
       },
+      masteryWarning: overdue
+        ? "Kill criteria overdue—do not send vanity outreach; revisit beachhead or kill first."
+        : null,
+      gates: gates.filter((g) => g.severity !== "ok"),
       nextTools: [
         "create_google_meet or create_zoom_meeting after they accept a time",
         "record_outreach after you send",
+        "prepare_call_brief before the meeting",
       ],
     };
   },

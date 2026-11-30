@@ -4,6 +4,7 @@ import { SOLID_TILES, TILE, TREE_KINDS, makeGroundDetail, mulberry32, type Emote
 import { CAST } from '../data/cast';
 import { SESSIONS, sessionWho, type Session } from '../data/sessions';
 import { NOTICEBOARD, TOWNSFOLK, isWorkshopStep, maeLines } from '../data/townsfolk';
+import { masteryDeskLines } from '../data/mastery';
 import { outreachDeskLines } from '../data/value-circle';
 import { currentStep, objective, open, rank, resetSave, save, state } from '../state';
 import type { StepId } from '../data/steps';
@@ -450,9 +451,13 @@ export class TownScene extends Phaser.Scene {
 
   private async outreachDesk() {
     const step = currentStep();
-    const lines = outreachDeskLines(step === 'done' ? 'mastery' : step);
+    const stageStep = step === 'done' ? 'mastery' : step;
+    const lines = [
+      ...outreachDeskLines(stageStep),
+      ...masteryDeskLines(state.mastery, stageStep === 'mastery' ? 'map' : stageStep),
+    ];
     await ui.dialog(lines.map((text, i) => ({
-      name: i === 0 ? 'Outreach desk' : 'Value circle',
+      name: i === 0 ? 'Outreach desk' : text.startsWith('MASTERY') ? 'Mastery bridge' : 'Value circle',
       text,
     })));
   }

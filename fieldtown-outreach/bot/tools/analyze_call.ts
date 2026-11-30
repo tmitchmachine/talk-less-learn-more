@@ -8,6 +8,8 @@ import {
   type CallSession,
 } from "../lib/call-debrief.js";
 import { loadCall, saveCall } from "../lib/call-store.js";
+import { evaluateGates, recordScoredCall } from "../lib/mastery.js";
+import { loadMastery, saveMastery } from "../lib/mastery-store.js";
 import {
   FOUNDER_STAGE_KEY,
   STAGE_IDS,
@@ -107,6 +109,17 @@ export default defineTool({
       { scope: "deployment" },
     );
 
+    let mastery = await loadMastery(ctx.host);
+    mastery = recordScoredCall(mastery, {
+      stageId: next.stageId,
+      contactName: next.contactName,
+      valueScore: debrief.valueScore,
+      valueLabel: debrief.valueLabel,
+      callId: next.id,
+    });
+    await saveMastery(ctx.host, mastery);
+    const gates = evaluateGates(mastery, next.stageId);
+
     return {
       callId: next.id,
       contactName: next.contactName,
@@ -120,6 +133,10 @@ export default defineTool({
       redFlags: debrief.redFlags,
       followUpQuestions: debrief.followUpQuestions,
       preparedQuestions: next.preparedQuestions,
+      mastery: {
+        countedTowardWeeklyLoop: true,
+        gates: gates.filter((g) => g.severity !== "ok"),
+      },
     };
   },
 });

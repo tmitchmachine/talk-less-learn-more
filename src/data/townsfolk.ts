@@ -162,6 +162,7 @@ export function maeLines(step: StepId | 'done', rank: string): string[] {
       'Act 1: talk less in research. Act 2: match playbook to risk. Act 3: ship, sell, team, money, ops.',
       'The game trained judgment. Real Fridays still grade you.',
       'When you’re ready for real customers: the outreach desk by the lab maps your stage to Zoom or Google Meet asks—same value circle, live people.',
+      'Mastery isn’t three stars. Journal → Mastery tracks weekly scored calls, paid asks, kill criteria, runway, ops incidents, and witness reviews. The agent enforces the gates; Fridays still grade you.',
       'Replay any session to earn more stars. Strong moves are in your journal.',
     ];
   }

@@ -5,10 +5,19 @@ import { MOVES, SESSIONS, sessionWho, type Choice, type Session } from '../data/
 import { BINS, type BinKey, type SortCard } from '../data/sort';
 import { claimsFor } from '../data/claims';
 import { ACT2_METHODS, ACT3_METHODS, DEFINED_STATEMENT, KICKOFF_STATEMENT, OTHER_CYCLE_METHODS } from '../data/steps';
+import {
+  MASTERY_DEFAULTS,
+  callsInWeek,
+  evaluateGates,
+  masteryDeskLines,
+  runwayMonths,
+  witnessProgress,
+} from '../data/mastery';
+import { stageForStep } from '../data/value-circle';
 import { PORTRAIT_URL } from '../art/draw';
 import { sfx, music } from '../audio';
 import { voice } from '../voice';
-import { state, save, rank, totalStars, MAX_STARS, objective, exportSaveCode, parseSaveCode, applySave } from '../state';
+import { state, save, rank, totalStars, MAX_STARS, objective, exportSaveCode, parseSaveCode, applySave, currentStep } from '../state';
 
 const root = document.getElementById('ui')!;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -516,13 +525,14 @@ export const ui = {
 
   /* ---------- journal ---------- */
   journal() {
-    let tab: 'insights' | 'moves' | 'articles' = 'insights';
+    let tab: 'insights' | 'moves' | 'articles' | 'mastery' = 'insights';
     const m = modal(`
       <div class="j-head"><h2>Research journal</h2><button class="pbtn alt small" data-a="close">Close <kbd>Esc</kbd></button></div>
       <div class="tabs" role="tablist">
         <button role="tab" data-t="insights">Insights</button>
         <button role="tab" data-t="moves">Moves</button>
         <button role="tab" data-t="articles">Articles</button>
+        <button role="tab" data-t="mastery">Mastery</button>
       </div>
       <div class="j-body"></div>
     `, 'journal');
@@ -562,7 +572,7 @@ export const ui = {
           <div class="moves">${MOVES.map((mv) => state.moves.includes(mv.tag)
             ? `<div class="move"><b>${esc(mv.tag)}</b><p>${esc(mv.note)}</p><small>${srcLinks(mv.src)}</small></div>`
             : `<div class="move locked"><b>???</b><p>${mv.session.match(/^(Kickoff|Define|Ideate|Next|Beachhead|Playbook|Ship|Economics|Mastery)/) ? `Hidden in Mae’s ${esc(mv.session)}.` : `Hidden in ${esc(mv.session)}’s session.`}</p></div>`).join('')}</div>`;
-      } else {
+      } else if (tab === 'articles') {
         const act2Keys = ['momtest', 'lean', 'zero', 'running', 'traction'];
         const act3Keys = ['pg', 'hard', 'blank', 'deals'];
         const nng = (Object.keys(SRC) as SrcKey[]).filter((k) => !act2Keys.includes(k) && !act3Keys.includes(k));
@@ -577,6 +587,23 @@ export const ui = {
           <p class="muted" style="margin-top:1rem">${esc(OTHER_CYCLE_METHODS)}</p>
           <p class="muted">${esc(ACT2_METHODS)}</p>
           <p class="muted">${esc(ACT3_METHODS)}</p>`;
+      } else {
+        const step = currentStep();
+        const stageId = stageForStep(step === 'done' ? 'mastery' : step)?.id ?? 'discover';
+        const gates = evaluateGates(state.mastery, stageId);
+        const w = witnessProgress(state.mastery);
+        const weekly = callsInWeek(state.mastery).length;
+        const months = runwayMonths(state.mastery.runway);
+        body.innerHTML = `<p class="muted">Real-stakes checklist. Live ledger lives in <b>fieldtown-outreach</b>; this tab mirrors the gates.</p>
+          <section class="j-sec"><h3>This week</h3>
+            <p>${weekly}/${MASTERY_DEFAULTS.minScoredCallsPerWeek} scored live calls (transcript + notes). Learned Fridays: ${state.mastery.learnedFridayWeeks.length} · Paid-ask weeks: ${state.mastery.paidAskWeeks.length}</p></section>
+          <section class="j-sec"><h3>Commitments</h3>
+            <p>${state.mastery.commitments.length} logged · ${state.mastery.commitments.filter((c) => c.status === 'won').length} won · Kill criteria: ${state.mastery.killCriteria ? esc(state.mastery.killCriteria.metric) : 'missing'} · Runway: ${months ?? 'unset'} mo</p></section>
+          <section class="j-sec"><h3>Witness &amp; ops</h3>
+            <p>Call reviews ${w.callPasses}/${w.callNeeded} · Sales ${w.salesPasses}/${w.salesNeeded} · Incidents ${state.mastery.incidents.length} · Live customer: ${state.mastery.liveCustomer ? 'yes' : 'no'}</p></section>
+          <section class="j-sec"><h3>Gates</h3>
+            <div class="moves">${gates.map((g) => `<div class="move"><b>${esc(g.title)}</b> · ${esc(g.severity)}<p>${esc(g.detail)}</p></div>`).join('')}</div></section>
+          <p class="muted">${esc(masteryDeskLines(state.mastery, stageId).slice(-1)[0] ?? '')}</p>`;
       }
     };
     m.box.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => (b.onclick = () => { tab = b.dataset.t as typeof tab; sfx.blip(); render(); }));
@@ -585,8 +612,8 @@ export const ui = {
     const off = pushKeys((e) => {
       if (e.key === 'Escape' || e.key === 'j' || e.key === 'J') { close(); return true; }
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        const order = ['insights', 'moves', 'articles'] as const;
-        tab = order[(order.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : 2)) % 3];
+        const order = ['insights', 'moves', 'articles', 'mastery'] as const;
+        tab = order[(order.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
         render();
         return true;
       }

@@ -3,6 +3,11 @@ import { debriefClaims, sessionScore, sessionStars } from './rules';
 import { STEPS } from '../data/steps';
 import { SESSIONS } from '../data/sessions';
 import { VALUE_CIRCLE_STAGES, stageForStep } from '../data/value-circle';
+import {
+  blankMastery,
+  evaluateGates,
+  MASTERY_DEFAULTS,
+} from '../data/mastery';
 import { applySave, currentStep, exportSaveCode, migrate, open, parseSaveCode, progress, rankThresholds, state } from '../state';
 
 describe('value circle', () => {
@@ -13,6 +18,36 @@ describe('value circle', () => {
       expect(covered.has(id)).toBe(true);
       expect(stageForStep(id)?.id).toBeTruthy();
     }
+  });
+});
+
+describe('mastery bridge', () => {
+  it('ships gate after enough research scored calls while stuck in discover', () => {
+    let m = blankMastery();
+    for (let i = 0; i < MASTERY_DEFAULTS.researchCallsBeforeGate; i++) {
+      m = {
+        ...m,
+        scoredCalls: [
+          {
+            id: `t${i}`,
+            at: new Date().toISOString(),
+            stageId: 'discover',
+            contactName: 'Len',
+            valueScore: 60,
+            valueLabel: 'medium',
+          },
+          ...m.scoredCalls,
+        ],
+      };
+    }
+    const gates = evaluateGates(m, 'discover');
+    expect(gates.find((g) => g.id === 'ship_gate')?.severity).toBe('block');
+  });
+
+  it('migrate seeds empty mastery on v2 saves without the field', () => {
+    const s = migrate({ v: 2, started: true, sessions: {}, synth: { stars: 0, best: 0, plays: 0, done: false }, insights: [], moves: [], readings: {}, maeSeen: '', settings: {} });
+    expect(s.mastery.commitments).toEqual([]);
+    expect(s.mastery.scoredCalls).toEqual([]);
   });
 });
 

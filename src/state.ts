@@ -1,3 +1,4 @@
+import { blankMastery, type MasteryState } from './data/mastery';
 import { SESSIONS } from './data/sessions';
 import { OBJECTIVE, STEPS, type StepId } from './data/steps';
 
@@ -13,6 +14,8 @@ export interface Save {
   insights: string[];
   moves: string[];
   readings: Record<string, string[]>;
+  /** Practice ledger mirroring the outreach agent mastery board. */
+  mastery: MasteryState;
   /** Step Mae last briefed. '' means you haven't met her. */
   maeSeen: StepId | 'done' | '';
   migrated?: boolean;
@@ -31,6 +34,7 @@ const blank = (): Save => ({
   insights: [],
   moves: [],
   readings: {},
+  mastery: blankMastery(),
   maeSeen: '',
   settings: { timer: true, sound: true, music: true, voice: true, narrate: false, voiceRate: 1 },
 });
@@ -48,6 +52,7 @@ export function migrate(raw: unknown): Save {
       synth: { ...b.synth, ...data.synth },
       settings: { ...b.settings, ...data.settings },
       readings: data.readings ?? {},
+      mastery: { ...blankMastery(), ...(data.mastery ?? {}) },
       maeSeen: typeof data.maeSeen === 'string' ? data.maeSeen as Save['maeSeen'] : '',
     };
   }
@@ -60,6 +65,7 @@ export function migrate(raw: unknown): Save {
     insights: data.insights ?? [],
     moves: data.moves ?? [],
     readings: {},
+    mastery: blankMastery(),
     maeSeen: '',
     migrated: true,
     settings: { ...b.settings, ...data.settings },
