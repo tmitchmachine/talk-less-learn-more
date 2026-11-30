@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A top-down pixel RPG about 0–1: UX research (NN/g) plus market, pay, deep tech, and network-effect playbooks.",
+  "description": "A pixel RPG about the full 0–1 map: research, risk shapes, and company-building (ship, sell, team, raise, ops).",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

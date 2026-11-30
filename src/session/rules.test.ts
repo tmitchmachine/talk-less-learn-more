@@ -11,10 +11,11 @@ describe('progress helpers via migrate and STEPS', () => {
     expect(new Set(STEPS).size).toBe(STEPS.length);
   });
 
-  it('Act 2 covers market, buyer, pilot, deep tech, network effects, and playbook', () => {
+  it('Act 2 and Act 3 cover the full 0–1 map after the research loop', () => {
     const act2 = ['market', 'sam', 'pilot', 'nova', 'mira', 'venture'];
-    expect(STEPS.slice(STEPS.indexOf('next') + 1)).toEqual(act2);
-    expect(SESSIONS.map((s) => s.id)).toEqual(expect.arrayContaining(act2));
+    const act3 = ['ship', 'dana', 'riley', 'vesper', 'runway', 'ops', 'mastery'];
+    expect(STEPS.slice(STEPS.indexOf('next') + 1)).toEqual([...act2, ...act3]);
+    expect(SESSIONS.map((s) => s.id)).toEqual(expect.arrayContaining([...act2, ...act3]));
   });
 
   it('a blank migrate starts ready for kickoff', () => {

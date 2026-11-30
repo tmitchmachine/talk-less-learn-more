@@ -4,7 +4,7 @@ import { SRC, type SrcKey } from '../data/sources';
 import { MOVES, SESSIONS, sessionWho, type Choice, type Session } from '../data/sessions';
 import { BINS, type BinKey, type SortCard } from '../data/sort';
 import { claimsFor } from '../data/claims';
-import { ACT2_METHODS, DEFINED_STATEMENT, KICKOFF_STATEMENT, OTHER_CYCLE_METHODS } from '../data/steps';
+import { ACT2_METHODS, ACT3_METHODS, DEFINED_STATEMENT, KICKOFF_STATEMENT, OTHER_CYCLE_METHODS } from '../data/steps';
 import { PORTRAIT_URL } from '../art/draw';
 import { sfx, music } from '../audio';
 import { voice } from '../voice';
@@ -203,7 +203,7 @@ export const ui = {
         <div class="title-note" aria-hidden="true"><span></span><span></span><span></span></div>
         <h1>Talk Less,<br><em>Learn More</em></h1>
       </div>
-      <p class="title-sub">A pixel RPG about 0–1: talk to customers well, then prove market, pay, deep tech, and network effects.</p>
+      <p class="title-sub">A pixel RPG about the full 0–1 map: research, market, pay, ship, sell, team, money, and ops.</p>
       ${voice.supported ? `<p class="title-voice">${SPEAKER_ICON}<span>Fully voiced. Turn your sound on.</span></p>` : ''}
       ${opts.canContinue ? `<p class="title-save muted">Progress is saved on this device. Continue picks up where you left off.</p>` : ''}
       <div class="title-btns">
@@ -214,7 +214,7 @@ export const ui = {
         <button class="pbtn alt" data-a="settings">Settings</button>
       </div>
       <div class="title-panel" hidden></div>
-      <p class="title-credit">Act 1 lessons from <a href="https://www.nngroup.com" target="_blank" rel="noopener">Nielsen Norman Group</a>. Act 2 from classic 0–1 startup practice. Unofficial study game, not affiliated with NN/g or those authors.</p>
+      <p class="title-credit">Act 1 from <a href="https://www.nngroup.com" target="_blank" rel="noopener">Nielsen Norman Group</a>. Acts 2–3 from classic 0–1 startup practice. Unofficial study game, not affiliated with NN/g or those authors.</p>
     `, 'title', 'title-wrap');
     const panel = m.box.querySelector<HTMLElement>('.title-panel')!;
     const btns = m.box.querySelector<HTMLElement>('.title-btns')!;
@@ -244,7 +244,8 @@ export const ui = {
               <li><b>Insight</b> rises when customers tell you what really happens. After a session, tell the team or park each note.</li>
               <li><b>Bias</b> rises when your words end up in their mouths. Your score loses half a point for each point of bias.</li>
               <li><b>Start with the problem</b>: who, what, where, when, why — and leave the solution out.</li>
-              <li><b>Act 2</b> unlocks after the research cycle: beachhead markets, buyers vs users, paid pilots, deep tech, and network-effect cohorts.</li>
+              <li><b>Act 2</b> unlocks after research: beachhead, buyers, paid pilots, deep tech, network effects.</li>
+              <li><b>Act 3</b> builds the company: ship, sell, hire, raise, economics, and live ops.</li>
               <li><b>Progress</b> saves on this device automatically. Copy a save code from the pause menu to move to another browser.</li>
               <li><b>Listen</b> to any line again with the speaker button. Turn on “Read everything aloud” in Settings to hear coaching tips too.</li>
             </ul>`;
@@ -560,16 +561,22 @@ export const ui = {
         body.innerHTML = `<p class="muted">${got} of ${MOVES.length} strong moves collected. Use a strong move in a session to learn it.</p>
           <div class="moves">${MOVES.map((mv) => state.moves.includes(mv.tag)
             ? `<div class="move"><b>${esc(mv.tag)}</b><p>${esc(mv.note)}</p><small>${srcLinks(mv.src)}</small></div>`
-            : `<div class="move locked"><b>???</b><p>${mv.session.match(/^(Kickoff|Define|Ideate|Next|Beachhead|Playbook)/) ? `Hidden in Mae’s ${esc(mv.session)}.` : `Hidden in ${esc(mv.session)}’s session.`}</p></div>`).join('')}</div>`;
+            : `<div class="move locked"><b>???</b><p>${mv.session.match(/^(Kickoff|Define|Ideate|Next|Beachhead|Playbook|Ship|Economics|Mastery)/) ? `Hidden in Mae’s ${esc(mv.session)}.` : `Hidden in ${esc(mv.session)}’s session.`}</p></div>`).join('')}</div>`;
       } else {
-        const nng = (Object.keys(SRC) as SrcKey[]).filter((k) => !['momtest', 'lean', 'zero', 'running', 'traction'].includes(k));
-        const zeroOne = (Object.keys(SRC) as SrcKey[]).filter((k) => ['momtest', 'lean', 'zero', 'running', 'traction'].includes(k));
+        const act2Keys = ['momtest', 'lean', 'zero', 'running', 'traction'];
+        const act3Keys = ['pg', 'hard', 'blank', 'deals'];
+        const nng = (Object.keys(SRC) as SrcKey[]).filter((k) => !act2Keys.includes(k) && !act3Keys.includes(k));
+        const act2 = (Object.keys(SRC) as SrcKey[]).filter((k) => act2Keys.includes(k));
+        const act3 = (Object.keys(SRC) as SrcKey[]).filter((k) => act3Keys.includes(k));
         body.innerHTML = `<p class="muted">Act 1 · Nielsen Norman Group</p>
           <ul class="articles">${nng.map((k) => `<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></li>`).join('')}</ul>
-          <p class="muted" style="margin-top:1rem">Act 2 · 0–1 startup practice</p>
-          <ul class="articles">${zeroOne.map((k) => `<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></li>`).join('')}</ul>
+          <p class="muted" style="margin-top:1rem">Act 2 · Risk shapes</p>
+          <ul class="articles">${act2.map((k) => `<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></li>`).join('')}</ul>
+          <p class="muted" style="margin-top:1rem">Act 3 · Company-building</p>
+          <ul class="articles">${act3.map((k) => `<li><a href="${SRC[k].u}" target="_blank" rel="noopener">${esc(SRC[k].t)}</a></li>`).join('')}</ul>
           <p class="muted" style="margin-top:1rem">${esc(OTHER_CYCLE_METHODS)}</p>
-          <p class="muted">${esc(ACT2_METHODS)}</p>`;
+          <p class="muted">${esc(ACT2_METHODS)}</p>
+          <p class="muted">${esc(ACT3_METHODS)}</p>`;
       }
     };
     m.box.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => (b.onclick = () => { tab = b.dataset.t as typeof tab; sfx.blip(); render(); }));
@@ -601,7 +608,7 @@ export const ui = {
         <button class="pbtn alt" data-a="load">Load save code</button>
         <button class="pbtn alt danger" data-a="reset">Start over</button>
       </div>
-      <p class="title-credit">Act 1 from <a href="https://www.nngroup.com" target="_blank" rel="noopener">nngroup.com</a>; Act 2 from classic 0–1 practice. Unofficial study game.</p>
+      <p class="title-credit">Act 1 from <a href="https://www.nngroup.com" target="_blank" rel="noopener">nngroup.com</a>; Acts 2–3 from classic 0–1 practice. Unofficial study game.</p>
     `, 'menu');
     wireSettings(m.box);
     const close = () => { off(); m.close(); };

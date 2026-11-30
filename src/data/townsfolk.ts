@@ -46,7 +46,7 @@ export const NOTICEBOARD: string[] = [
   'Utility is a separate question: does it have the features people need? Useful = usability + utility.',
 ];
 
-const WORKSHOP_STEPS: StepId[] = ['kickoff', 'define', 'ideate', 'next', 'market', 'venture'];
+const WORKSHOP_STEPS: StepId[] = ['kickoff', 'define', 'ideate', 'next', 'market', 'venture', 'ship', 'runway', 'mastery'];
 export const isWorkshopStep = (step: StepId | 'done') => step !== 'done' && WORKSHOP_STEPS.includes(step);
 
 /** Mae's lines keyed by the step she is briefing. */
@@ -123,15 +123,43 @@ export function maeLines(step: StepId | 'done', rank: string): string[] {
       'She’s at the plaza. One-on-one wishlists won’t fill an empty board.',
     ];
     case 'venture': return [
-      'Last workshop. You’ve seen workflow, demand, deep tech, and network-effect risks.',
-      'Come into the lab. We’ll pin which playbook fits which risk—and refuse the one-size-fits-all myth.',
+      'You’ve seen workflow, demand, deep tech, and network-effect risks.',
+      'Come into the lab. Pin which playbook fits which risk—then Act 3 builds the company.',
+    ];
+    case 'ship': return [
+      'Act 3. Judgment without shipping is still a book club.',
+      'Come into the lab. What goes in Len’s hands Monday—and what waits?',
+    ];
+    case 'dana': return [
+      'Len was warm. Dana got the intro and has eight minutes.',
+      'Flower stall in the market. Sell: diagnose, handle “we already text,” close with terms.',
+    ];
+    case 'riley': return [
+      'You need someone who can ship and sit Friday failures.',
+      'Riley is by the lab. Roles before titles. Tell the ugly truth.',
+    ];
+    case 'vesper': return [
+      'Capital is optional. Bad capital isn’t.',
+      'Vesper is at Kite Bank. Traction first, stage-matched ask, walk-away clarity.',
+    ];
+    case 'runway': return [
+      'You can sell pilots and still die.',
+      'Economics napkin with me: price, cost to serve, burn, kill criteria.',
+    ];
+    case 'ops': return [
+      'Rosa is live—and the sheet blanked at 5:40.',
+      'Back to the taco truck. Own the outage. Don’t bribe with roadmap toys.',
+    ];
+    case 'mastery': return [
+      'Last workshop. We put the whole 0–1 map on the wall.',
+      'Including legal hygiene, competitive wedges, and the humility that the market still grades you.',
     ];
     case 'done':
     default: return [
       `You did it. The team calls you: ${rank}.`,
-      'Act 1 taught you to talk less in research. Act 2 taught you to match the playbook to the risk.',
-      'Replay any session to earn more stars. The strong moves you’ve collected are in your journal.',
-      'And next time you build from zero: talk less, learn more—and pick the right kind of learning.',
+      'Act 1: talk less in research. Act 2: match playbook to risk. Act 3: ship, sell, team, money, ops.',
+      'The game trained judgment. Real Fridays still grade you.',
+      'Replay any session to earn more stars. Strong moves are in your journal.',
     ];
   }
 }

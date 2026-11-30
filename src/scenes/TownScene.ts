@@ -36,6 +36,8 @@ const TIPS = [
   'Start broad, then narrow. That’s the funnel.',
   'Compliments and waitlists are cheap. Ask for a commitment.',
   'Match the playbook to the risk: workflow, demand, feasibility, or network.',
+  'Ship the smallest thing that keeps learning. Demos aren’t production.',
+  'Runway is cash divided by burn. Every hire changes the math.',
 ];
 
 export class TownScene extends Phaser.Scene {

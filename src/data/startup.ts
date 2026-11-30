@@ -403,7 +403,7 @@ export const VENTURE: Session = {
   setup: 'You’ve run UX discovery, a beachhead, a buyer chat, a paid pilot, a deep-tech garage, and a network-effect plaza. Jordan wants one universal checklist. There isn’t one. Match the method to the risk.',
   place: 'Research lab',
   skills: ['Match method to risk', 'UX when workflow', 'Pay when demand', 'Build when physics', 'Seed when networks'],
-  greet: 'Last workshop. Which playbook when?',
+  greet: 'Playbook workshop. Which method when—before we build the company in Act 3?',
   insights: {
     v1: 'Workflow products: problem → observe → define → paper test → iterate (Act 1)',
     v2: 'Demand risk: beachhead + buyer map + paid commitment, not waitlists',

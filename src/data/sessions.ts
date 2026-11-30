@@ -2,6 +2,7 @@ import type { SrcKey } from './sources';
 import { KICKOFF, DEFINE, IDEATE, NEXT, KICKOFF_STATEMENT } from './workshops';
 import { LEN, LEN_PAPER } from './len';
 import { MARKET, SAM, PILOT, NOVA, MIRA, VENTURE } from './startup';
+import { SHIP, DANA, RILEY, VESPER, RUNWAY, OPS, MASTERY } from './company';
 
 export type Verdict = 'best' | 'ok' | 'bad';
 export type Mood = 'open' | 'neutral' | 'guarded' | 'confused';
@@ -441,6 +442,7 @@ export const PRIYA: Session = {
 export const SESSIONS: Session[] = [
   KICKOFF, LEN, ROSA, DEFINE, IDEATE, LEN_PAPER, THEO, PRIYA, NEXT,
   MARKET, SAM, PILOT, NOVA, MIRA, VENTURE,
+  SHIP, DANA, RILEY, VESPER, RUNWAY, OPS, MASTERY,
 ];
 
 /** Every strong move in the game, in the order players meet them. Collected in the journal. */

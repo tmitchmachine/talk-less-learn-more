@@ -18,6 +18,11 @@ export const SRC = {
   zero: { t: 'Zero to One (Peter Thiel)', u: 'https://www.penguinrandomhouse.com/books/234226/zero-to-one-by-peter-thiel-with-blake-masters/' },
   running: { t: 'Running Lean (Ash Maurya)', u: 'https://leanstack.com/running-lean-book' },
   traction: { t: 'Traction (Weinberg & Mares)', u: 'https://tractionbook.com/' },
+  // Act 3 · company-building
+  pg: { t: 'Do Things That Don’t Scale (Paul Graham)', u: 'https://www.paulgraham.com/ds.html' },
+  hard: { t: 'The Hard Thing About Hard Things (Ben Horowitz)', u: 'https://a16z.com/books/the-hard-thing-about-hard-things/' },
+  blank: { t: 'The Four Steps to the Epiphany (Steve Blank)', u: 'https://steveblank.com/books-for-startup-founders/' },
+  deals: { t: 'Venture Deals (Feld & Mendelson)', u: 'https://www.venturedeals.com/' },
 } as const;
 
 export type SrcKey = keyof typeof SRC;
