@@ -27,6 +27,9 @@ const PROFILES: Record<string, Profile> = {
   dana: { g: 'f', pitch: 1.08, rate: 1.12 },
   riley: { g: 'n', pitch: 1.0, rate: 1.06 },
   vesper: { g: 'f', pitch: 0.88, rate: 0.98 },
+  oren: { g: 'm', pitch: 0.88, rate: 1.08 },
+  kit: { g: 'f', pitch: 0.96, rate: 1.0 },
+  bea: { g: 'f', pitch: 1.18, rate: 1.1 },
 };
 
 const MOOD_TWEAK: Record<string, { pitch: number; rate: number }> = {

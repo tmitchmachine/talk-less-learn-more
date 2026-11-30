@@ -20,4 +20,7 @@ export const CAST: Record<string, CastMember> = {
   dana: { name: 'Dana', look: { skin: '#d2a07a', hair: '#6a3a28', shirt: '#c45a7a', pants: '#3a3550', style: 'bun' } },
   riley: { name: 'Riley', look: { skin: '#e0b898', hair: '#2a2a32', shirt: '#3a5a6e', pants: '#2b2f3a', style: 'short', glasses: true } },
   vesper: { name: 'Vesper', look: { skin: '#c49a78', hair: '#1a1410', shirt: '#2d3e66', pants: '#1b2540', style: 'long' } },
+  oren: { name: 'Oren', look: { skin: '#b8895c', hair: '#3a2a20', shirt: '#5a6e3a', pants: '#3a3550', style: 'short' } },
+  kit: { name: 'Kit', look: { skin: '#d4a878', hair: '#c4a060', shirt: '#4a5a8a', pants: '#2b2f3a', style: 'bun', glasses: true } },
+  bea: { name: 'Bea', look: { skin: '#e8c4a0', hair: '#8a3a5a', shirt: '#e8a0b8', pants: '#5a4a6a', style: 'long' } },
 };

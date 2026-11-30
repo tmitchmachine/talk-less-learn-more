@@ -10,8 +10,11 @@ export const STEPS = [
   'priya',
   'wall',
   'next',
-  // Act 2 · Risk shapes: market, buyer, pay, deep tech, network effects
+  // Act 2 · Risk shapes: market, customer types, buyer, pay, deep tech, network effects
   'market',
+  'oren',
+  'kit',
+  'bea',
   'sam',
   'pilot',
   'nova',
@@ -41,6 +44,9 @@ export const OBJECTIVE: Record<StepId, string> = {
   wall: 'Sort the insight wall in the lab.',
   next: 'Plan the next research cycle with Mae.',
   market: 'Choose a beachhead market with Mae and Jordan.',
+  oren: 'Interview Oren, the wholesale supplier (loading lane).',
+  kit: 'Interview Kit, the market organizer (plaza).',
+  bea: 'Interview Bea, the weekend hobby jewelry stall (south hedge).',
   sam: 'Interview Sam, who buys supplies for Len.',
   pilot: 'Ask Len for a real paid pilot, not a maybe.',
   nova: 'Meet Nova at the west garage (deep tech).',
@@ -67,7 +73,7 @@ export const OTHER_CYCLE_METHODS =
 
 /** Act 2 reminder shown in the journal. */
 export const ACT2_METHODS =
-  'Act 2 covers what UX discovery alone can’t: beachhead markets and distribution, buyers vs users, paid commitments, deep-tech feasibility, and network-effect products that need a live cohort.';
+  'Act 2 covers what UX discovery alone can’t: beachhead markets, contrasting customer types (supplier, organizer, hobby vs operator/buyer), distribution, paid commitments, deep-tech feasibility, and network-effect products that need a live cohort.';
 
 /** Act 3 reminder shown in the journal. */
 export const ACT3_METHODS =

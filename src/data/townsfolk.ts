@@ -45,6 +45,7 @@ export const NOTICEBOARD: string[] = [
   'It has five quality components: Learnability, Efficiency, Memorability, Errors, and Satisfaction.',
   'Utility is a separate question: does it have the features people need? Useful = usability + utility.',
   'OUTREACH DESK · east of the lab plaza. Stage-matched Zoom / Google Meet asks via the fieldtown-outreach agent.',
+  'CUSTOMER TYPES · after Beachhead: Oren (supplier, loading lane), Kit (organizer, plaza), Bea (hobby stall, south hedge)—then Sam.',
 ];
 
 const WORKSHOP_STEPS: StepId[] = ['kickoff', 'define', 'ideate', 'next', 'market', 'venture', 'ship', 'runway', 'mastery'];
@@ -107,9 +108,21 @@ export function maeLines(step: StepId | 'done', rank: string): string[] {
       'Act 2. UX discovery proved the handoff fails. It did not prove you have a company.',
       'Come into the lab. Beachhead, distribution, and economics—with Jordan interrupting.',
     ];
+    case 'oren': return [
+      'Before you lock the beachhead, meet people who are “inventory-adjacent” and wrong for the wedge.',
+      'Oren is on the loading lane—wholesale supplier. Different job than Len. Don’t paste the stall script.',
+    ];
+    case 'kit': return [
+      'Kit runs the market charter at the plaza. Vacancy and complaints, not morning counts.',
+      'Ask whether she’s a user, a channel, or a distraction. Jordan wants a city logo. Ignore that.',
+    ];
+    case 'bea': return [
+      'Bea’s jewelry stall at the south hedge is a hobby weekend. Low stakes. Easy compliments.',
+      'Learn why she is not your beachhead—then go find Sam, who actually buys for Len.',
+    ];
     case 'sam': return [
-      'Len uses the stall. Sam buys the stock. Different jobs, different yes.',
-      'Sam is at the market near Len. Map who pays. Do not pitch.',
+      'You’ve seen supplier, organizer, and hobby stall. Now the buyer in the real handoff.',
+      'Len uses the stall. Sam buys the stock. Different jobs, different yes. Map who pays. Do not pitch.',
     ];
     case 'pilot': return [
       'You know the pain and the buyer. Now ask for something expensive: money, time, or reputation.',

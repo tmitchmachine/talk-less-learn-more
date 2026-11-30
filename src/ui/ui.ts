@@ -253,7 +253,7 @@ export const ui = {
               <li><b>Insight</b> rises when customers tell you what really happens. After a session, tell the team or park each note.</li>
               <li><b>Bias</b> rises when your words end up in their mouths. Your score loses half a point for each point of bias.</li>
               <li><b>Start with the problem</b>: who, what, where, when, why — and leave the solution out.</li>
-              <li><b>Act 2</b> unlocks after research: beachhead, buyers, paid pilots, deep tech, network effects.</li>
+              <li><b>Act 2</b> unlocks after research: beachhead, customer types, buyers, paid pilots, deep tech, network effects.</li>
               <li><b>Act 3</b> builds the company: ship, sell, hire, raise, economics, and live ops.</li>
               <li><b>Progress</b> saves on this device automatically. Copy a save code from the pause menu to move to another browser.</li>
               <li><b>Listen</b> to any line again with the speaker button. Turn on “Read everything aloud” in Settings to hear coaching tips too.</li>

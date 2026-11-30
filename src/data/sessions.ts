@@ -2,6 +2,7 @@ import type { SrcKey } from './sources';
 import { KICKOFF, DEFINE, IDEATE, NEXT, KICKOFF_STATEMENT } from './workshops';
 import { LEN, LEN_PAPER } from './len';
 import { MARKET, SAM, PILOT, NOVA, MIRA, VENTURE } from './startup';
+import { OREN, KIT, BEA } from './customers';
 import { SHIP, DANA, RILEY, VESPER, RUNWAY, OPS, MASTERY } from './company';
 
 export type Verdict = 'best' | 'ok' | 'bad';
@@ -441,7 +442,7 @@ export const PRIYA: Session = {
 /** Played order matches STEPS without the wall. */
 export const SESSIONS: Session[] = [
   KICKOFF, LEN, ROSA, DEFINE, IDEATE, LEN_PAPER, THEO, PRIYA, NEXT,
-  MARKET, SAM, PILOT, NOVA, MIRA, VENTURE,
+  MARKET, OREN, KIT, BEA, SAM, PILOT, NOVA, MIRA, VENTURE,
   SHIP, DANA, RILEY, VESPER, RUNWAY, OPS, MASTERY,
 ];
 

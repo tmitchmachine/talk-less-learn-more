@@ -25,7 +25,7 @@ Unofficial study game—not affiliated with NN/g or those authors.
 Kickoff → Len → Rosa → Define → Ideate → Len paper → Theo → Priya → Insight wall → Next cycle
 
 ### Act 2 · Risk shapes
-Beachhead → Sam (buyer) → Paid pilot → Nova (deep tech) → Mira (networks) → Playbook
+Beachhead → Oren (supplier) → Kit (organizer) → Bea (hobby stall) → Sam (buyer) → Paid pilot → Nova (deep tech) → Mira (networks) → Playbook
 
 ### Act 3 · Company-building
 Ship → Dana (sell) → Riley (team) → Vesper (raise) → Economics → Rosa ops → Mastery map
@@ -63,6 +63,7 @@ Built with Phaser 3, TypeScript, and Vite. Art and audio are generated in code (
 | `src/data/sessions.ts` | Play order |
 | `src/data/workshops.ts` | Act 1 Mae workshops |
 | `src/data/startup.ts` | Act 2 |
+| `src/data/customers.ts` | Extra customer types (supplier, organizer, hobby) |
 | `src/data/company.ts` | Act 3 |
 | `src/data/len.ts` | Len interview + paper test |
 | `src/data/claims.ts` | Tell / park debrief |

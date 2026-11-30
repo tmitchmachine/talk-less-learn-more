@@ -40,9 +40,9 @@ export const VALUE_CIRCLE_STAGES = [
     act: 2,
     title: "Beachhead",
     purpose: "Pick one reachable segment and a distribution path.",
-    relatedSteps: ["market"],
+    relatedSteps: ["market", "oren", "kit", "bea"],
     outreachGoal:
-      "Talk to people in one beachhead—confirm density and how you reach them.",
+      "Talk to people in one beachhead—confirm density and how you reach them. Contrast wrong-fit customer types.",
     meetingMinutes: 25,
     meetingKind: "research" as const,
     doAsk: [
