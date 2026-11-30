@@ -16,6 +16,7 @@ description: >-
    - `create_zoom_meeting` — needs `ZOOM_ACCESS_TOKEN` or Zoom S2S credentials
 4. If the tool returns `dryRun: true`, tell the founder which secrets are missing and give them the proposed title/times so they can create the meeting manually.
 5. `record_outreach` with the join URL when real or when they confirm a manual link.
+6. Before the call: `prepare_call_brief`. After: `ingest_transcript` or `transcribe_recording`, then `analyze_call` (see `call-notes`).
 
 ## Meeting hygiene
 

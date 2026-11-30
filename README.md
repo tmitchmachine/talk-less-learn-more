@@ -31,7 +31,7 @@ Beachhead → Sam (buyer) → Paid pilot → Nova (deep tech) → Mira (networks
 Ship → Dana (sell) → Riley (team) → Vesper (raise) → Economics → Rosa ops → Mastery map
 
 ### Real outreach (companion agent)
-The **Outreach desk** east of the lab plaza shows which value-circle stage matches your current step. The sibling Agent SDK project `fieldtown-outreach/` drafts stage-aware messages and creates **Zoom** or **Google Meet** links (dry-run without calendar secrets). Same 0–1 map as the game—live customers.
+The **Outreach desk** east of the lab plaza shows which value-circle stage matches your current step. The sibling Agent SDK project `fieldtown-outreach/` drafts stage-aware messages, creates **Zoom** or **Google Meet** links (dry-run without calendar secrets), prepares call questions, and after the call **transcribes / ingests notes** then scores conversation value with feedback. Same 0–1 map as the game—live customers.
 
 Progress auto-saves locally. Export/load a save code from the pause menu to move devices.
 

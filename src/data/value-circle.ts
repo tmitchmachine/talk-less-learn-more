@@ -242,5 +242,6 @@ export function outreachDeskLines(step: string): string[] {
     `Ask about: ${stage.doAsk[0]}`,
     `Never ask: ${stage.dontAsk[0]}`,
     'Real Zoom / Google Meet scheduling lives in the fieldtown-outreach agent. Use the stage id when you draft outreach so the ask matches the circle.',
+    'After calls: the agent prepares questions, ingests or transcribes the recording, auto-takes notes, and scores how valuable the conversation was against this stage.',
   ];
 }
